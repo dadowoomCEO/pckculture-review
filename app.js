@@ -52,9 +52,8 @@
       <h3>${esc(v.title)}</h3></button>`;
   }
   function home() {
-    const homeImage = asset => data.homeMedia?.[asset.src] || asset;
     const news = data.posts.slice(0, 3).map((p,i) => `<a class="story" href="#post/${p.id}">
-      ${p.cover ? `<span class="draw story-cover">${picture(homeImage(p.cover),p.title+" 포스터","story-poster")}</span>` : art(["book","yarn","talk"][i])}
+      ${p.cover ? `<span class="draw story-cover">${picture(p.cover,p.title+" 포스터","story-poster")}</span>` : art(["book","yarn","talk"][i])}
       <div class="story-copy"><time datetime="${p.date}">${p.date.replaceAll("-",".")}</time><h3>${esc(p.title)}</h3></div></a>`).join("");
     const [concert, forum] = data.programs;
     return `<section class="hero">
@@ -73,8 +72,8 @@
         <div class="story-grid reveal fade">${news}</div></div></section>
       <section class="band"><div class="wrap band-grid">
         <div class="collage reveal">
-          <figure><a href="#program/0">${picture(homeImage(concert.image),"새참음악회 사업 사진")}<span class="sticker">새참음악회</span></a></figure>
-          <figure><a href="#program/1">${picture(homeImage(forum.image),"문화목회간담회 허브 행사장과 객석")}<span class="feature-caption">문화목회간담회 허브</span></a></figure>
+          <figure><a href="#program/0">${picture(concert.image,"새참음악회 사업 사진")}<span class="sticker">새참음악회</span></a></figure>
+          <figure><a href="#program/1">${picture(forum.image,"문화목회간담회 허브 행사장과 객석")}<span class="feature-caption">문화목회간담회 허브</span></a></figure>
           <span class="mini-star" aria-hidden="true">✳</span></div>
         <div class="band-copy reveal"><h2>동네에서 만나는<br>새참음악회</h2><p>${esc(concert.copy)}</p>
         ${movieButton("btbPDUd6gO8","공연 영상 보기","pill outline")}</div></div></section>
@@ -285,7 +284,7 @@
     }
   }
   function credits() {
-    openPanel("사진과 영상 출처",`<p>법인의 사업 소개, 행사 포스터, 사진첩과 공식 유튜브 영상에서 가져왔습니다. 작업장에는 행사 제목과 장소·사물을 담은 사진 일부를 표시합니다. 원본은 각 자료에서 열 수 있습니다.</p>
+    openPanel("사진과 영상 출처",`<p>행사 포스터와 현장 사진은 총회문화법인이 홈페이지에 공개한 원본입니다. 영상은 법인의 공식 유튜브 채널에서 제공합니다.</p>
       <div class="actions">${external(base,"법인 홈페이지")}${external(channel,"법인 유튜브 채널")}</div>`);
   }
   function motion() {

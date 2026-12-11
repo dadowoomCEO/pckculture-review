@@ -1702,7 +1702,8 @@ dialog p {
 .program-card > img {
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--soft);
   height: auto;
 }
 .program-card > div {
@@ -1801,7 +1802,7 @@ dialog p {
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;
 }
 .published-album + .published-album {
   margin-top: 35px;
