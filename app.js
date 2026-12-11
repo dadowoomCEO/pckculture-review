@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const siteName = document.title;
   const data = JSON.parse(document.getElementById("site-data").textContent);
   const main = document.getElementById("content");
   const panel = document.getElementById("panel");
@@ -78,8 +79,8 @@
         <div class="band-copy reveal"><h2>동네에서 만나는<br>새참음악회</h2><p>${esc(concert.copy)}</p>
         ${movieButton("btbPDUd6gO8","공연 영상 보기","pill outline")}</div></div></section>
       <section class="report"><div class="wrap two-col">
-        <div class="report-intro reveal"><h2>문화목회 이야기</h2><p>교회와 지역을 잇는 사업과<br>그동안 모아 온 기록입니다.</p></div>
-        <div class="report-body"><div class="tile icon-tile reveal">${art("note")}</div>
+        <div class="report-intro reveal"><h2>문화목회 이야기${art("note")}</h2><p>교회와 지역을 잇는 사업과<br>그동안 모아 온 기록입니다.</p></div>
+        <div class="report-body"><div class="tile icon-tile reveal" aria-hidden="true">${art("note")}</div>
         <article class="tile definition reveal"><div><span class="large-star" aria-hidden="true">✳</span><h3>법인의 설립취지</h3></div>
         <p>${esc(data.purpose.at(-2))}</p>${pageLink("purpose","설립취지 읽기","inline-link")}</article>
         <a class="tile stat program-stat reveal" href="#projects"><span class="tag">사업 분야</span><strong>4개 분야</strong></a>
@@ -315,7 +316,7 @@
     main.innerHTML=Object.hasOwn(pages,route)?pages[route]():sub("화면을 찾을 수 없습니다","",pageLink("home","홈으로"));
     if (route==="archive") archiveResults();
     if (route==="calendar") calendarView();
-    document.title=route==="home"?"총회문화법인":(main.querySelector("h1")?.textContent||"문화목회")+" | 총회문화법인";
+    document.title=route==="home" ? siteName : (main.querySelector("h1")?.textContent || "문화목회")+" | "+siteName;
     window.scrollTo({top:0,behavior:"instant"});
     main.focus({preventScroll:true}); motion(); CultureArt.refresh();
   }
