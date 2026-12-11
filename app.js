@@ -52,12 +52,13 @@
       <h3>${esc(v.title)}</h3></button>`;
   }
   function home() {
+    const homeImage = asset => data.homeMedia?.[asset.src] || asset;
     const news = data.posts.slice(0, 3).map((p,i) => `<a class="story" href="#post/${p.id}">
-      ${p.cover ? `<span class="draw">${picture(p.cover,p.title+" 포스터","story-poster")}</span>` : art(["book","yarn","talk"][i])}
+      ${p.cover ? `<span class="draw story-cover">${picture(homeImage(p.cover),p.title+" 포스터","story-poster")}</span>` : art(["book","yarn","talk"][i])}
       <div class="story-copy"><time datetime="${p.date}">${p.date.replaceAll("-",".")}</time><h3>${esc(p.title)}</h3></div></a>`).join("");
     const [concert, forum] = data.programs;
     return `<section class="hero">
-      <div class="hero-copy"><h1 class="reveal">교회와 세상을<br>문화로 잇습니다</h1>
+      <div class="hero-copy"><h1 class="reveal">교회와 세상을<br><span class="hero-accent">문화로</span> 잇습니다</h1>
       <p class="hero-lead reveal">총회문화법인은 문화목회를 지원합니다.<br>공연과 배움으로 교회와 지역을 연결합니다.</p>
       <div class="reveal">${pageLink("about","법인 알아보기")}</div></div>
       <figure class="hero-art" role="img" aria-label="노란 보따리 새참이가 몸통에 ‘새참이’라고 연필로 쓴 작은 명찰을 달고 웃습니다. 위에는 하늘색 구름과 붉은 음표가 떠 있고, 하늘색 점선이 새참이 뒤로 이어집니다.">
@@ -72,8 +73,8 @@
         <div class="story-grid reveal fade">${news}</div></div></section>
       <section class="band"><div class="wrap band-grid">
         <div class="collage reveal">
-          <figure><a href="#program/0">${picture(concert.image,"새참음악회 사업 사진")}<span class="sticker">새참음악회</span></a></figure>
-          <figure><a href="#program/1">${picture(forum.image,"문화목회간담회 허브 사업 사진")}<span class="feature-caption">문화목회간담회 허브</span></a></figure>
+          <figure><a href="#program/0">${picture(homeImage(concert.image),"새참음악회 사업 사진")}<span class="sticker">새참음악회</span></a></figure>
+          <figure><a href="#program/1">${picture(homeImage(forum.image),"문화목회간담회 허브 행사장과 객석")}<span class="feature-caption">문화목회간담회 허브</span></a></figure>
           <span class="mini-star" aria-hidden="true">✳</span></div>
         <div class="band-copy reveal"><h2>동네에서 만나는<br>새참음악회</h2><p>${esc(concert.copy)}</p>
         ${movieButton("btbPDUd6gO8","공연 영상 보기","pill outline")}</div></div></section>
